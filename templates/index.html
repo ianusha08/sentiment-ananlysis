@@ -1,13 +1,19 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Sentiment Analysis App</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Sentiment Analysis</title>
 </head>
 <body>
-    <div class="container">
-        <h1>Sentiment Analysis Web App</h1>
-        <p>Analyze the sentiment of any text.</p>
-    </div>
+    <h1>Sentiment Analysis App</h1>
+
+    <form method="POST">
+        <textarea name="text" rows="5" cols="50"></textarea>
+        <br><br>
+        <button type="submit">Analyze</button>
+    </form>
+
+    {% if sentiment %}
+        <h2>Result: {{ sentiment }}</h2>
+    {% endif %}
 </body>
 </html>
